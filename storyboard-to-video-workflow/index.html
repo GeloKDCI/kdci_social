@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Gelo Lagasca">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storyboard to video workflow</title>
 <meta name="claude:search" content="A step-by-step workflow page for turning a client storyboard into a finished product video with Claude Code and the storyboard-to-video plugin. It shows the two phases, recreating the storyboard as styleframes for sign-off and then animating, with a flow diagram, credit costs per stage, prerequisites, install commands, post-fix tricks and a manual of the steps. Dark hero with a frosted glass card and crimson-to-violet accents, light sections with white rounded cards, with a download button for the plugin zip, screenshots of the Shot Review Player and how to use it, like a training handbook or process guide.">
@@ -138,6 +139,8 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
 .why .ic{width:24px;height:24px;margin-top:2px}
 .why h3{margin:0 0 4px;font-size:17px}
 .why p{margin:0;color:var(--mute)}
+.byline{margin:-6px 0 22px;font-size:14px;color:rgba(255,255,255,.72)}
+.byline b{color:#fff;font-weight:700}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -159,6 +162,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
       <span class="label">Claude Code · storyboard-to-video</span>
       <h1>Look signed off.<br><em>Then animate.</em></h1>
       <p class="lead">Turn a client storyboard into a finished product film with Claude Code. Recreate the board as styleframes and get them approved first. Motion credits come after the sign-off, never before.</p>
+      <p class="byline">By <b>Gelo Lagasca</b> · KDCI</p>
       <div class="cta"><a class="pill" href="https://github.com/GeloKDCI/kdci_social/raw/main/storyboard-to-video-plugin.zip"><svg class="bi" aria-hidden="true"><use href="#i-download"/></svg>Download the plugin (.zip)</a><a class="pill ghost" href="#setup">How to install →</a></div>
       </div>
       <figure class="tut">
@@ -390,7 +394,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
 </section>
 
 <footer class="band">
-  <div class="wrap foot"><svg class="logo" viewBox="0 0 582 204" role="img" aria-label="KDCI"><use href="#kdci"/></svg><span>storyboard-to-video plugin 0.1.0 · Skills: setup-check, storyboard, animate, review · Scripts: render, styleframes, soundtrack, region_fix, push_in, check_clip, extract_board, new_project, check_setup</span></div>
+  <div class="wrap foot"><svg class="logo" viewBox="0 0 582 204" role="img" aria-label="KDCI"><use href="#kdci"/></svg><span>By Gelo Lagasca · storyboard-to-video plugin 0.1.1 · Skills: setup-check, storyboard, animate, review · Scripts: render, styleframes, soundtrack, region_fix, push_in, check_clip, extract_board, new_project, check_setup</span></div>
 </footer>
 
 <script>
