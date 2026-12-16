@@ -115,6 +115,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
 .tile .ic{width:22px;height:22px;color:light-dark(var(--red),var(--pink))}
 .ic{color:light-dark(var(--red),var(--pink))}
 .gi{width:22px;height:22px;flex:none;margin-top:1px;color:var(--pink)}
+.say{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -407,6 +408,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
   const P2I = ['route','flask','layers','wand','music','eye'];
   const HBI = ['coins','flask','save','archive','commit','quote'];
   const HTI = ['play','panels','search','pin','inbox','pencil','spark','tick'];
+  const say = t => t.replace(/([Ss]ay )&quot;(.*?)&quot;/g, '$1<span class="say">\u201c$2\u201d</span>');
   const howto = [
     ['Start it', 'Say "start the review player", or run /storyboard-to-video:review. Claude starts it at localhost:8765 and opens it in the browser pane. On an external drive, Claude starts it from the terminal instead.'],
     ['Pick the tab', 'Styleframes for the Phase 1 sign-off, Film for renders. In Film, choose the version from the dropdown. The newest full render is picked for you.'],
@@ -417,7 +419,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     ['Hand it to Claude', 'Say "I left notes". Claude reads each note and its snapshot, lists the fixes with any credit cost, makes them, renders a new version, and marks each note "fixed in …" with a short reply.'],
     ['Check and resolve', 'Open the new version, check each fix, then click Resolve, or Reopen if it isn\u2019t right. Tick "all versions" to see the history of notes across renders.']
   ];
-  document.getElementById('howto').innerHTML = howto.map((r, i) => `<li><span class="n">${i + 1}</span><div><h3 class="ih">${IC(HTI[i])}${esc(r[0])}</h3><p>${esc(r[1])}</p></div></li>`).join('');
+  document.getElementById('howto').innerHTML = howto.map((r, i) => `<li><span class="n">${i + 1}</span><div><h3 class="ih">${IC(HTI[i])}${esc(r[0])}</h3><p>${say(esc(r[1]))}</p></div></li>`).join('');
   const keys = [['Space', 'play / pause'], ['\u2190 \u2192', 'step one frame'], ['Shift + \u2190 \u2192', 'jump one second'], ['\u2190 \u2192', 'previous / next shot in Styleframes'], ['B', 'client board frame'], ['Cmd + Enter', 'save note'], ['#t-35', 'link that opens the film at 0:35'], ['#frames-7', 'link that opens shot 7']];
   document.getElementById('keys').innerHTML = keys.map(k => `<span><kbd>${esc(k[0])}</kbd>${esc(k[1])}</span>`).join('');
   const step = icons => (r, i) => `<li><span class="n">${i + 1}</span><div><h3 class="ih">${IC(icons[i])}${esc(r[0])}</h3><p>${esc(r[1])}</p></div><span class="cost ${r[2] === '0' ? '' : 'paid'}">${r[2] === '0' ? 'free' : esc(r[2]) + (r[2].startsWith('~') ? ' cr' : '')}</span></li>`;
