@@ -61,8 +61,7 @@ figcaption{color:rgba(255,255,255,.7);font-size:14px;margin-top:12px}
 .gate h2{color:#fff}
 .gate p{color:rgba(255,255,255,.78)}
 .gate ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.gate li{padding:14px 18px 14px 44px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative}
-.gate li::before{content:"";position:absolute;left:18px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(230,23,57,.25)}
+.gate li{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);position:relative}
 @media(max-width:760px){.gate{grid-template-columns:1fr}}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .box{border:1px solid var(--line);border-radius:24px;padding:24px 26px;background:var(--card)}
@@ -107,10 +106,20 @@ footer{background:var(--night);color:rgba(255,255,255,.65);font-size:14px}
 .keys{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
 .keys span{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
 kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.ic{width:20px;height:20px;flex:none;color:var(--red)}
+.ih{display:flex;align-items:center;gap:10px}
+.kfi{display:block;width:26px;height:26px;margin-bottom:12px;color:var(--pink)}
+.kf.y .kfi{color:#fff}
+.bi{width:18px;height:18px;margin-right:10px;flex:none}
+.tile{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:light-dark(rgba(230,23,57,.09),rgba(246,80,105,.16));margin-bottom:12px}
+.tile .ic{width:22px;height:22px;color:light-dark(var(--red),var(--pink))}
+.ic{color:light-dark(var(--red),var(--pink))}
+.gi{width:22px;height:22px;flex:none;margin-top:1px;color:var(--pink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.6 9.4A2 2 0 0 0 6.1 21h11.8a2 2 0 0 0 1.7-2.6L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/><path d="M7 6h1v4"/><path d="m16.7 13.9.7.7-2.8 2.8"/></symbol><symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol><symbol id="i-checklist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol><symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol><symbol id="i-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol><symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol><symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 9-9M15 4V2M15 16v-2M8 9H6M22 9h-2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5"/></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol><symbol id="i-commit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6"/></symbol><symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 14 9-14 9V3Z"/></symbol><symbol id="i-panels" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9Z"/><path d="M19 17v4M17 19h4"/></symbol><symbol id="i-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 15h10"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/></symbol></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kdci" viewBox="0 0 582 204">
 <path d="M335.792 153.876V50.0947H384.514C395.796 50.0947 405.752 52.2341 414.382 56.4767C423.02 60.7193 429.759 66.704 434.625 74.4129C439.473 82.1218 441.91 91.3021 441.91 101.981C441.91 112.659 439.482 121.731 434.625 129.485C429.759 137.239 423.02 143.242 414.382 147.494C405.743 151.737 395.796 153.867 384.514 153.867H335.792V153.876ZM364.943 130.442H383.053C389.03 130.442 394.219 129.305 398.574 127.039C402.947 124.773 406.343 121.479 408.799 117.182C411.254 112.876 412.473 107.821 412.473 101.981C412.473 96.1404 411.254 90.8417 408.799 86.6352C406.343 82.4378 402.938 79.2062 398.574 76.9314C394.219 74.6476 389.03 73.5193 383.053 73.5193H364.943V130.442Z" fill="white"/>
 <path d="M503.581 155.943C495.435 155.943 487.926 154.625 481.062 152.007C474.188 149.389 468.202 145.688 463.095 140.895C457.996 136.102 454.026 130.388 451.176 123.771C448.327 117.145 446.911 109.888 446.911 101.971C446.911 94.0547 448.327 86.8062 451.176 80.1805C454.026 73.5549 457.987 67.8499 463.095 63.0567C468.193 58.2544 474.188 54.5535 481.062 51.9357C487.926 49.3179 495.435 48 503.581 48C513.089 48 521.602 49.6609 529.111 52.9738C536.612 56.2956 542.876 61.1521 547.867 67.5701L529.326 84.4683C525.984 80.5236 522.31 77.5086 518.286 75.4325C514.263 73.3563 509.854 72.3182 505.051 72.3182C500.821 72.3182 496.959 73.0042 493.419 74.3944C489.888 75.7664 486.868 77.7704 484.368 80.3882C481.868 83.0059 479.897 86.1563 478.49 89.8121C477.065 93.468 476.348 97.521 476.348 101.962C476.348 106.403 477.065 110.465 478.49 114.121C479.906 117.777 481.868 120.909 484.368 123.527C486.868 126.145 489.888 128.149 493.419 129.539C496.95 130.929 500.821 131.615 505.051 131.615C509.854 131.615 514.263 130.577 518.286 128.501C522.31 126.425 525.984 123.365 529.326 119.312L547.867 136.21C542.876 142.628 536.612 147.53 529.111 150.878C521.602 154.245 513.089 155.924 503.581 155.924V155.943Z" fill="white"/>
@@ -126,7 +135,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
       <span class="label">Claude Code · storyboard-to-video</span>
       <h1>Look signed off.<br><em>Then animate.</em></h1>
       <p class="lead">Turn a client storyboard into a finished product film with Claude Code. Recreate the board as styleframes and get them approved first. Motion credits come after the sign-off, never before.</p>
-      <div class="cta"><a class="pill" href="https://github.com/GeloKDCI/kdci_social/raw/main/storyboard-to-video-plugin.zip">Download the plugin (.zip)</a><a class="pill ghost" href="#setup">How to install →</a></div>
+      <div class="cta"><a class="pill" href="https://github.com/GeloKDCI/kdci_social/raw/main/storyboard-to-video-plugin.zip"><svg class="bi" aria-hidden="true"><use href="#i-download"/></svg>Download the plugin (.zip)</a><a class="pill ghost" href="#setup">How to install →</a></div>
     </div>
     <figure class="flow glass">
       <div class="scroll">
@@ -194,10 +203,10 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
       <figcaption>Credits go only on the crimson steps. Everything else is code on your machine, so mistakes found before the gate cost almost nothing.</figcaption>
     </figure>
     <div class="key">
-      <div class="kf y"><b>Plates first</b><span>A still costs about 1–7 credits. A clip costs about 5–26.</span></div>
-      <div class="kf"><b>1 test shot</b><span>before every batch, in context</span></div>
-      <div class="kf"><b>~450 credits</b><span>for our 25-shot, 90-second film, including retakes</span></div>
-      <div class="kf"><b>60–100 credits</b><span>is enough for a 6-shot class exercise</span></div>
+      <div class="kf y"><svg class="kfi" aria-hidden="true"><use href="#i-image"/></svg><b>Plates first</b><span>A still costs about 1–7 credits. A clip costs about 5–26.</span></div>
+      <div class="kf"><svg class="kfi" aria-hidden="true"><use href="#i-flask"/></svg><b>1 test shot</b><span>before every batch, in context</span></div>
+      <div class="kf"><svg class="kfi" aria-hidden="true"><use href="#i-coins"/></svg><b>~450 credits</b><span>for our 25-shot, 90-second film, including retakes</span></div>
+      <div class="kf"><svg class="kfi" aria-hidden="true"><use href="#i-cap"/></svg><b>60–100 credits</b><span>is enough for a 6-shot class exercise</span></div>
     </div>
   </div>
 </header>
@@ -213,7 +222,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     <p class="sub">Each student needs their own accounts. The plugin brings the workflow, the scripts and the review player.</p>
     <div class="two">
       <div class="box">
-        <h3>Prerequisites</h3>
+        <h3 class="ih"><svg class="ic" aria-hidden="true"><use href="#i-checklist"/></svg>Prerequisites</h3>
         <ul>
           <li><b>Claude Code</b> with a plan that includes it (desktop app Code tab or CLI)</li>
           <li><b>Higgsfield account with credits</b>, connected in claude.ai under Settings → Connectors. The connector bills whoever is signed in.</li>
@@ -223,8 +232,8 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
         </ul>
       </div>
       <div class="box">
-        <h3>Install the plugin</h3>
-        <div class="dl"><a class="pill" href="https://github.com/GeloKDCI/kdci_social/raw/main/storyboard-to-video-plugin.zip">Download storyboard-to-video-plugin.zip</a><a class="gh" href="https://github.com/GeloKDCI/kdci_social/blob/main/storyboard-to-video-plugin.zip">View on GitHub</a></div>
+        <h3 class="ih"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Install the plugin</h3>
+        <div class="dl"><a class="pill" href="https://github.com/GeloKDCI/kdci_social/raw/main/storyboard-to-video-plugin.zip"><svg class="bi" aria-hidden="true"><use href="#i-download"/></svg>Download storyboard-to-video-plugin.zip</a><a class="gh" href="https://github.com/GeloKDCI/kdci_social/blob/main/storyboard-to-video-plugin.zip">View on GitHub</a></div>
         <p class="small">Unzip it to ~/claude-plugins on your internal drive (keep the folder, Claude Code runs the plugin from there), then run:</p>
         <div id="cmds"></div>
         <p class="small">Start a new session, then run the setup check. It checks Python, packages, ffmpeg and your Higgsfield balance, and creates the project folder.</p>
@@ -250,10 +259,10 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
       <p>Each item after the gate costs credits, so the gate is where you save money.</p>
     </div>
     <ul>
-      <li>Every shot has an approved plate, or is drawn in code (charts, counters, tiles).</li>
-      <li>The client has approved the styleframe board PDF and the still animatic's timing.</li>
-      <li>Every client comment on the PDF is logged as a note in the Styleframes tab, and every note is resolved.</li>
-      <li>Each shot has a motion note: what moves, and what must not move.</li>
+      <li><svg class="gi" aria-hidden="true"><use href="#i-check"/></svg>Every shot has an approved plate, or is drawn in code (charts, counters, tiles).</li>
+      <li><svg class="gi" aria-hidden="true"><use href="#i-check"/></svg>The client has approved the styleframe board PDF and the still animatic's timing.</li>
+      <li><svg class="gi" aria-hidden="true"><use href="#i-check"/></svg>Every client comment on the PDF is logged as a note in the Styleframes tab, and every note is resolved.</li>
+      <li><svg class="gi" aria-hidden="true"><use href="#i-check"/></svg>Each shot has a motion note: what moves, and what must not move.</li>
     </ul>
   </div>
 </section>
@@ -282,7 +291,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
         <figcaption><b>Film tab (Phase 2).</b> Every render, newest first. Pause on any frame, pin or circle the problem and write the note. The time, frame number and shot are saved with it, and a red marker appears on the timeline.</figcaption>
       </figure>
     </div>
-    <h3 class="howto-h">How to use it</h3>
+    <h3 class="howto-h ih"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>How to use it</h3>
     <ol class="steps howto" id="howto"></ol>
     <div class="keys" id="keys"></div>
     <p class="small">For the editor only: clients see the styleframe board PDF, never this player. Screenshots show the NIQ product story project with example notes.</p>
@@ -311,7 +320,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     <h3 style="margin-top:32px">Prompt rules from production</h3>
     <div class="two" style="margin-top:10px">
       <div class="box">
-        <h3>Stills</h3>
+        <h3 class="ih"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Stills</h3>
         <ul>
           <li>Clean plates only: no headline, logo or UI text in the image</li>
           <li>Use the board frame as the layout reference and leave the headline area empty</li>
@@ -320,7 +329,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
         </ul>
       </div>
       <div class="box">
-        <h3>Motion</h3>
+        <h3 class="ih"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg>Motion</h3>
         <ul>
           <li>Avoid people grabbing objects or gesturing near each other, because objects melt</li>
           <li>Use one simple one-hand grip. Two-hand poses kept breaking.</li>
@@ -393,6 +402,11 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     ['4 · Plate check and styleframe board', 0], ['5 · Test clip, then batch', 50], ['6 · Fix in post', 0],
     ['7 · Sound', 0], ['8 · Review loop and delivery', 8]
   ];
+  const IC = k => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+  const P1I = ['file','list','flask','layers','board','message'];
+  const P2I = ['route','flask','layers','wand','music','eye'];
+  const HBI = ['coins','flask','save','archive','commit','quote'];
+  const HTI = ['play','panels','search','pin','inbox','pencil','spark','tick'];
   const howto = [
     ['Start it', 'Say "start the review player", or run /storyboard-to-video:review. Claude starts it at localhost:8765 and opens it in the browser pane. On an external drive, Claude starts it from the terminal instead.'],
     ['Pick the tab', 'Styleframes for the Phase 1 sign-off, Film for renders. In Film, choose the version from the dropdown. The newest full render is picked for you.'],
@@ -403,14 +417,14 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     ['Hand it to Claude', 'Say "I left notes". Claude reads each note and its snapshot, lists the fixes with any credit cost, makes them, renders a new version, and marks each note "fixed in …" with a short reply.'],
     ['Check and resolve', 'Open the new version, check each fix, then click Resolve, or Reopen if it isn\u2019t right. Tick "all versions" to see the history of notes across renders.']
   ];
-  document.getElementById('howto').innerHTML = howto.map((r, i) => `<li><span class="n">${i + 1}</span><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div></li>`).join('');
+  document.getElementById('howto').innerHTML = howto.map((r, i) => `<li><span class="n">${i + 1}</span><div><h3 class="ih">${IC(HTI[i])}${esc(r[0])}</h3><p>${esc(r[1])}</p></div></li>`).join('');
   const keys = [['Space', 'play / pause'], ['\u2190 \u2192', 'step one frame'], ['Shift + \u2190 \u2192', 'jump one second'], ['\u2190 \u2192', 'previous / next shot in Styleframes'], ['B', 'client board frame'], ['Cmd + Enter', 'save note'], ['#t-35', 'link that opens the film at 0:35'], ['#frames-7', 'link that opens shot 7']];
   document.getElementById('keys').innerHTML = keys.map(k => `<span><kbd>${esc(k[0])}</kbd>${esc(k[1])}</span>`).join('');
-  const step = (r, i) => `<li><span class="n">${i + 1}</span><div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div><span class="cost ${r[2] === '0' ? '' : 'paid'}">${r[2] === '0' ? 'free' : esc(r[2]) + (r[2].startsWith('~') ? ' cr' : '')}</span></li>`;
-  document.getElementById('p1').innerHTML = p1.map(step).join('');
-  document.getElementById('p2').innerHTML = p2.map(step).join('');
+  const step = icons => (r, i) => `<li><span class="n">${i + 1}</span><div><h3 class="ih">${IC(icons[i])}${esc(r[0])}</h3><p>${esc(r[1])}</p></div><span class="cost ${r[2] === '0' ? '' : 'paid'}">${r[2] === '0' ? 'free' : esc(r[2]) + (r[2].startsWith('~') ? ' cr' : '')}</span></li>`;
+  document.getElementById('p1').innerHTML = p1.map(step(P1I)).join('');
+  document.getElementById('p2').innerHTML = p2.map(step(P2I)).join('');
   document.getElementById('fx').innerHTML = fx.map(r => `<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td></tr>`).join('');
-  document.getElementById('hb').innerHTML = hb.map(r => `<div class="box"><h3>${esc(r[0])}</h3><p style="margin:0;color:var(--mute)">${esc(r[1])}</p></div>`).join('');
+  document.getElementById('hb').innerHTML = hb.map((r, i) => `<div class="box"><span class="tile">${IC(HBI[i])}</span><h3>${esc(r[0])}</h3><p style="margin:0;color:var(--mute)">${esc(r[1])}</p></div>`).join('');
   const max = Math.max(...bars.map(b => b[1]));
   document.getElementById('bars').innerHTML = bars.map(b => `<div class="bar"><span>${esc(b[0])}</span><i class="${b[1] ? 'y' : ''}" style="width:${b[1] ? Math.max(4, b[1] / max * 100) : 1.5}%"></i><b>${b[1] ? '~' + b[1] + ' cr' : 'free'}</b></div>`).join('');
   const box = document.getElementById('cmds');
