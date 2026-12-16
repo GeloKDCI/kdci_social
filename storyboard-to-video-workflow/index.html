@@ -127,12 +127,17 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
 .skcard{border:1px solid var(--line);border-radius:24px;padding:18px 18px 4px;background:var(--card)}
 .sk-top{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:10px}
 .skcard .skill{display:flex;justify-content:space-between;margin:0 0 14px}
-.skcard .skill code{font-size:14px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.skcard .skill{flex-wrap:wrap;border-radius:18px;row-gap:8px}
+.skcard .skill code{font-size:14px;white-space:nowrap}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,3vw,40px);align-items:center}
 @media(max-width:1080px){.intro{grid-template-columns:1fr}}
 .tut video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid rgba(255,255,255,.14)}
 .tut figcaption{display:flex;align-items:center;margin-top:10px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78)}
 .tut .bi{color:var(--pink)}
+.why{display:flex;gap:14px;align-items:flex-start;margin:0 0 20px;padding:18px 22px;border-radius:20px;background:light-dark(rgba(230,23,57,.06),rgba(246,80,105,.1));border:1px solid light-dark(rgba(230,23,57,.18),rgba(246,80,105,.25))}
+.why .ic{width:24px;height:24px;margin-top:2px}
+.why h3{margin:0 0 4px;font-size:17px}
+.why p{margin:0;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -277,6 +282,7 @@ kbd{font:700 12px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6
     <h2>Phase 1: Recreate the storyboard as styleframes</h2>
     <p class="sub">Goal: the client approves the look and the timing.</p>
     <div class="skill"><span class="sk-l">Skill</span><code>/storyboard-to-video:storyboard</code><button type="button" class="cp" data-copy="/storyboard-to-video:storyboard"><svg class="bi" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+    <div class="why"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><div><h3>Why recreate it?</h3><p>The storyboard from the client is usually low resolution: a compressed PDF export, a pitch comp or screenshots, often with stock placeholders. It's too soft to animate or deliver at 1080p. So we rebuild every frame as a clean, full-resolution plate that keeps the board's layout, and set the headline text in code with the brand fonts.</p></div></div>
     <ol class="steps" id="p1"></ol>
   </div>
 </section>
